@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masum S. Patel - Online Resume</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-main: #000000;
+            --text-muted: #444444;
+            --border-color: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 40px;
+        }
+
+        /* 100% Full Width Resume Container to match standard PDF */
+        .resume-container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: var(--bg-color);
+            padding: 0px;
+        }
+
+        /* Header Styles matching professional PDF structure */
+        header {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-left h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+        }
+
+        .title-tag {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            text-align: right;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .header-right a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .header-right a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section Layout matching standard document structure */
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        p.objective {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        /* Timeline Items for Experience & Education */
+        .timeline-item {
+            margin-bottom: 20px;
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-date {
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .timeline-body {
+            color: var(--text-muted);
+            margin-top: 5px;
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline-body li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+            font-size: 1.05rem;
+        }
+
+        .timeline-body li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--text-main);
+            font-weight: bold;
+        }
+
+        /* Skills Layout */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: #f5f5f5;
+            border: 1px solid #dddddd;
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-radius: 4px;
+            color: var(--text-main);
+        }
+
+        /* Top Action Bar (hidden during printing) */
+        .actions {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eeeeee;
+            padding-bottom: 15px;
+        }
+
+        .btn {
+            background-color: #000000;
+            border: 1px solid #000000;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: #000000;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .btn-back:hover {
+            text-decoration: underline;
+            background: transparent;
+            color: var(--text-main);
+        }
+
+        .personal-info-row p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .personal-info-row strong {
+            color: var(--text-main);
+            font-weight: 600;
+            display: inline-block;
+            width: 140px;
+        }
+
+        /* Print Settings optimization */
+        @media print {
+            body { padding: 0; background: #ffffff; }
+            .actions { display: none !important; }
+            .resume-container { max-width: 100%; }
+            .skill-tag { background: transparent !important; border: 1px solid #cccccc !important; }
+        }
+
+     /* =========================
+   MOBILE VIEW
+========================= */
+@media (max-width: 768px) {
+
+    body{
+        padding:12px;
+        font-size:12px;
+    }
+
+    .resume-container{
+        max-width:100%;
+    }
+
+    header{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .header-left h1{
+        font-size:1.5rem;
+    }
+
+    .title-tag{
+        font-size:.75rem;
+    }
+
+    .header-right{
+        text-align:right;
+        font-size:.75rem;
+        line-height:1.4;
+    }
+
+    .section-title{
+        font-size:.85rem;
+        margin-bottom:8px;
+    }
+
+    section{
+        margin-bottom:15px;
+    }
+
+    .objective,
+    .timeline-body li,
+    .timeline-body p,
+    .personal-info-row p{
+        font-size:.78rem;
+        line-height:1.4;
+    }
+
+    .timeline-header{
+        display:flex;
+        flex-direction:row;
+        justify-content:space-between;
+        gap:5px;
+        font-size:.85rem;
+    }
+
+    .timeline-company{
+        font-size:.78rem;
+    }
+
+    .timeline-date{
+        font-size:.75rem;
+    }
+
+    .skill-tag{
+        font-size:.72rem;
+        padding:4px 8px;
+    }
+
+    .personal-info-row strong{
+        width:120px;
+    }
+
+    .actions{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+}
+
+
+/* =========================
+   PDF / PRINT - SINGLE PAGE
+========================= */
+@media print {
+
+    @page{
+        size:A4;
+        margin:8mm;
+    }
+
+    body{
+        padding:0;
+        zoom:0.82;
+        background:#fff;
+    }
+
+    .actions{
+        display:none !important;
+    }
+
+    .resume-container{
+        max-width:100%;
+        width:100%;
+    }
+
+    section{
+        margin-bottom:12px;
+        page-break-inside:avoid;
+    }
+
+    .timeline-item{
+        margin-bottom:10px;
+        page-break-inside:avoid;
+    }
+
+    .header-left h1{
+        font-size:24px;
+    }
+
+    .title-tag{
+        font-size:11px;
+    }
+
+    .objective,
+    .timeline-body li,
+    .personal-info-row p{
+        font-size:11px;
+        line-height:1.3;
+    }
+
+    .section-title{
+        font-size:12px;
+        margin-bottom:8px;
+    }
+
+    .skill-tag{
+        font-size:10px;
+        padding:3px 8px;
+        background:transparent !important;
+        border:1px solid #ccc !important;
+    }
+
+    *{
+        page-break-inside:avoid;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- TOP ACTION NAVIGATION -->
+    <div class="actions">
+        <a href="index.html" class="btn btn-back">← Back to Portfolio</a>
+        <button onclick="window.print()" class="btn">Print / Save as PDF 🖨️</button>
+    </div>
+
+    <!-- MAIN RESUME BOX (100% WIDTH / WHITE BACKGROUND) -->
+    <div class="resume-container">
+        
+        <!-- HEADER -->
+        <header>
+            <div class="header-left">
+                <h1>MASUM S. PATEL</h1>
+                <div class="title-tag">Social Media Marketing & SEO Executive | IoT Enthusiast</div>
+            </div>
+            <div class="header-right">
+                <p>📍 Bapunagar - 380024, Ahmedabad</p>
+                <p>📞 <a href="tel:+919727831818">(+91) 9727831818</a></p>
+                <p>✉️ <a href="mailto:Masumpatel186@gmail.com">Masumpatel186@gmail.com</a></p>
+            </div>
+        </header>
+
+        <!-- OBJECTIVE -->
+        <section>
+            <div class="section-title">Objective</div>
+            <p class="objective">
+                Seeking a challenging position with a reputable organization where I can acquire new skills, broaden my knowledge, and leverage my expertise in web development, SEO, and IoT solutions.
+            </p>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section>
+            <div class="section-title">Experience</div>
+            
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>Social Media Marketing & SEO Executive</div>
+                    <div class="timeline-date">NOV 2025 - PRESENT</div>
+                </div>
+                <div class="timeline-company">NXC Controls Pvt. Ltd. | Ahmedabad</div>
+                <ul class="timeline-body">
+                    <li>Designed and developed responsive posts tailored to business requirements.</li>
+                    <li>Implemented on-page and off-page SEO strategies to improve search engine rankings.</li>
+                    <li>Managed social media channels and executed digital marketing campaigns.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>Sale-Purchase Executive (DMS)</div>
+                    <div class="timeline-date">2024 - 2025 (1.5 YEARS)</div>
+                </div>
+                <div class="timeline-company">SANITRADE (Jaquar AD) | Ahmedabad</div>
+                <ul class="timeline-body">
+                    <li>Managed sale-purchase orders through the Dealer Management System (DMS).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section>
+            <div class="section-title">Education</div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>B.Tech - Computer Engineering</div>
+                    <div class="timeline-date">MAY 2023</div>
+                </div>
+                <div class="timeline-company">Swarnim Startup & Innovation University</div>
+                <p class="timeline-body"><strong>CGPA:</strong> 9.11 (Distinction)</p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>Diploma - Computer Engineering</div>
+                    <div class="timeline-date">MAY 2021</div>
+                </div>
+                <div class="timeline-company">Swarnim Startup & Innovation University</div>
+                <p class="timeline-body"><strong>CGPA:</strong> 7.73 (First Class)</p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section>
+            <div class="section-title">Skills</div>
+            <div class="skills-grid">
+                <div class="skill-tag">SEO Optimization</div>
+                <div class="skill-tag">Social Media Marketing</div>
+                <div class="skill-tag">Web Design</div>
+                <div class="skill-tag">IoT Development</div>
+                <div class="skill-tag">PHP</div>
+                <div class="skill-tag">Python (Django)</div>
+                <div class="skill-tag">HTML / CSS</div>
+                <div class="skill-tag">SQL</div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section>
+            <div class="section-title">Projects</div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>Project 1 - DigiEvento</div>
+                </div>
+                <p class="timeline-body" style="color: var(--text-muted); margin-top: 5px; font-size: 1.05rem;">
+                    An event planning platform where customers can connect with diverse event planners, book events per their requirements, and planners can promote their services.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <div>Project 2 - IoT Based Smart Shopping Cart</div>
+                </div>
+                <p class="timeline-body" style="color: var(--text-muted); margin-top: 5px; font-size: 1.05rem;">
+                    An IoT-powered shopping cart that scans RFID-tagged products, automatically generates bills, and provides live shopping details via a web dashboard. Customers unlock the trolley using a digital card.
+                </p>
+            </div>
+        </section>
+
+        <!-- PERSONAL INFO -->
+        <section style="margin-bottom: 0;">
+            <div class="section-title">Personal Information</div>
+            <div class="personal-info-row">
+                <p><strong>Languages Known:</strong> English, Gujarati, Hindi</p>
+                <p><strong>Nationality:</strong> Indian</p>
+                <p><strong>Marital Status:</strong> Single</p>
+                <p><strong>Date of Birth:</strong> 1st August 2000</p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
